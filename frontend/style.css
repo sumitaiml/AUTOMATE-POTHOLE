@@ -1,0 +1,475 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+/* --- Reset & Core Canvas --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Atmospheric Aurora Background --- */
+.aurora-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.aurora-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.8;
+}
+
+.blob-cyan {
+    top: -10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: rgba(6, 182, 212, 0.12);
+    animation: float-cyan 22s infinite ease-in-out;
+}
+
+.blob-violet {
+    top: 20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: rgba(139, 92, 246, 0.12);
+    animation: float-violet 26s infinite ease-in-out;
+}
+
+.blob-emerald {
+    bottom: -10%;
+    left: 10%;
+    width: 450px;
+    height: 450px;
+    background: rgba(16, 185, 129, 0.08);
+    animation: float-emerald 24s infinite ease-in-out;
+}
+
+.blob-pink {
+    top: 40%;
+    left: 25%;
+    width: 400px;
+    height: 400px;
+    background: rgba(236, 72, 153, 0.08);
+    animation: float-pink 18s infinite ease-in-out;
+}
+
+@keyframes float-cyan {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -40px) scale(1.15); }
+    66% { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+@keyframes float-violet {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-60px, 40px) scale(0.85); }
+    66% { transform: translate(40px, -50px) scale(1.1); }
+}
+
+@keyframes float-emerald {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+@keyframes float-pink {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-40px, -30px) scale(1.2); }
+}
+
+/* --- Layout Structure --- */
+header {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+    min-height: 0;
+}
+
+@media (max-width: 1024px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+footer {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    z-index: 10;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Glassmorphism 2.0 Elements --- */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* --- Typography System --- */
+.brand-title {
+    font-size: 1.125rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.orbital-logo {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ffffff;
+    border-radius: 4px;
+    transform: rotate(45deg);
+    transition: transform 0.8s ease;
+}
+
+.brand-title:hover .orbital-logo {
+    transform: rotate(225deg);
+}
+
+.eyebrow {
+    font-size: 0.625rem;
+    font-family: monospace;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #737373;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #10b881;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px #10b881;
+    animation: pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.mono-diag {
+    font-family: monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #a3a3a3;
+}
+
+h2 {
+    font-size: 1.25rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    color: #ffffff;
+}
+
+/* --- Left Control Panel Upload Form --- */
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+}
+
+.upload-card {
+    padding: 24px;
+}
+
+.upload-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.drop-zone {
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.drop-zone:hover, .drop-zone.dragover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.drop-zone svg {
+    stroke: #737373;
+    margin-bottom: 12px;
+    transition: stroke 0.3s ease;
+}
+
+.drop-zone:hover svg {
+    stroke: #ffffff;
+}
+
+.drop-zone span {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a3a3a3;
+}
+
+.drop-zone .file-name {
+    margin-top: 8px;
+    color: #ffffff;
+    font-size: 0.6875rem;
+    word-break: break-all;
+    font-family: monospace;
+}
+
+.drop-zone input[type="file"] {
+    display: none;
+}
+
+/* --- Monochromatic Buttons --- */
+.btn-primary {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    margin-top: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* --- Stats & Logs Panels --- */
+.stats-card {
+    padding: 24px;
+    flex: 1;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.stat-item {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.stat-val {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin-top: 4px;
+}
+
+/* Processing Spinner Overlay */
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 0;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top: 2px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.processing-text {
+    font-family: monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.15em;
+    color: #a3a3a3;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* --- Map Container Panel --- */
+.map-panel {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+}
+
+.map-wrapper {
+    flex: 1;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: #0b0b0c;
+    position: relative;
+    z-index: 1;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Custom Leaflet Popup Styling --- */
+.leaflet-popup-content-wrapper {
+    background: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.06), 0 10px 25px rgba(0,0,0,0.5) !important;
+    color: #ffffff !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+.leaflet-popup-tip {
+    background: rgba(0, 0, 0, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.pothole-popup {
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 220px;
+}
+
+.pothole-popup img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #000000;
+}
+
+.pothole-popup-title {
+    font-size: 0.6875rem;
+    font-family: monospace;
+    letter-spacing: 0.2em;
+    color: #e74c3c;
+    text-transform: uppercase;
+}
+
+.pothole-popup-meta {
+    font-size: 0.75rem;
+    color: #a3a3a3;
+    line-height: 1.4;
+}
+
+.pothole-popup-meta span {
+    color: #ffffff;
+    font-family: monospace;
+}
+
+.pothole-delete-btn {
+    background: transparent;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    color: #e74c3c;
+    font-size: 0.5625rem;
+    font-family: monospace;
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    margin-top: 4px;
+    width: fit-content;
+}
+
+.pothole-delete-btn:hover {
+    background: #e74c3c;
+    color: #ffffff;
+    border-color: #e74c3c;
+}

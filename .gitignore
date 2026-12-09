@@ -1,0 +1,21 @@
+# Large datasets & archives (exceed GitHub 100MB limit / raw data)
+split.zip
+dataset/dataset/
+dataset/split/
+
+# Pretrained base weights (custom trained backend/best.pt IS tracked)
+yolov8n.pt
+backend/yolov8n.pt
+
+# Runtime / generated files
+*.db
+backend/uploads/
+backend/static/detections/
+scratch/
+
+# Python cache & environment
+**/__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/

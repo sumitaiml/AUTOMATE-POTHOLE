@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORION // Automated Pothole Mapper</title>
+    
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Atmospheric Aurora Gradient Background -->
+    <div class="aurora-container">
+        <div class="aurora-blob blob-cyan"></div>
+        <div class="aurora-blob blob-violet"></div>
+        <div class="aurora-blob blob-emerald"></div>
+        <div class="aurora-blob blob-pink"></div>
+    </div>
+
+    <!-- Header Navigation Section -->
+    <header>
+        <div class="brand-title">
+            <div class="orbital-logo"></div>
+            <span>Orion // Pothole Mapper</span>
+        </div>
+        <div class="eyebrow" style="margin-bottom: 0;">
+            <span class="status-dot"></span>
+            <span>Core Active // Online</span>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main>
+        <!-- Left Side Control & Upload Panel -->
+        <section class="control-panel">
+            
+            <!-- Upload Panel Card -->
+            <div class="glass-card upload-card">
+                <h2>Upload Telemetry</h2>
+                
+                <div class="upload-section">
+                    <div class="eyebrow">01 // Video File (.mp4)</div>
+                    <label for="video-input" class="drop-zone" id="video-dropzone">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                            <line x1="7" y1="2" x2="7" y2="22"></line>
+                            <line x1="17" y1="2" x2="17" y2="22"></line>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <line x1="2" y1="7" x2="7" y2="7"></line>
+                            <line x1="2" y1="17" x2="7" y2="17"></line>
+                            <line x1="17" y1="17" x2="22" y2="17"></line>
+                            <line x1="17" y1="7" x2="22" y2="7"></line>
+                        </svg>
+                        <span>Drag Video or Browse</span>
+                        <div class="file-name" id="video-name">No file selected</div>
+                        <input type="file" id="video-input" accept="video/mp4,video/*">
+                    </label>
+                    
+                    <div class="eyebrow">02 // GPS Track (.gpx)</div>
+                    <label for="gpx-input" class="drop-zone" id="gpx-dropzone">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                        </svg>
+                        <span>Drag GPX or Browse</span>
+                        <div class="file-name" id="gpx-name">No file selected</div>
+                        <input type="file" id="gpx-input" accept=".gpx">
+                    </label>
+                    
+                    <button class="btn-primary" id="process-btn" disabled>
+                        Process Track
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats & Diagnostics Card -->
+            <div class="glass-card stats-card">
+                <h2>Diagnostic Console</h2>
+                
+                <!-- Display status log while loading/processing -->
+                <div id="processing-view" style="display: none;">
+                    <div class="loader-container">
+                        <div class="spinner"></div>
+                        <div class="processing-text" id="loader-status">
+                            Extracting video frames...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session metrics grid -->
+                <div id="metrics-view">
+                    <div class="eyebrow">03 // Session Metrics</div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="eyebrow" style="margin:0;">Total Mapped</div>
+                            <div class="stat-val" id="total-count">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="eyebrow" style="margin:0;">Route Run</div>
+                            <div class="stat-val" id="runs-count" style="font-size: 0.9rem; font-family: monospace; padding-top: 10px;">None</div>
+                        </div>
+                    </div>
+                    
+                    <div class="eyebrow" style="margin-top: 24px;">04 // Console Log</div>
+                    <div id="console-log" style="font-family: monospace; font-size: 0.625rem; color: #737373; line-height: 1.6; max-height: 110px; overflow-y: auto;">
+                        [SYSTEM INIT] Orion Core initialized.<br>
+                        [DB STATUS] SQLite connection established.<br>
+                        [YOLO READY] Model engine loaded.<br>
+                        [MAP READY] Leaflet viewport bound to India.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Right Side Map Panel -->
+        <section class="glass-card map-panel">
+            <div class="eyebrow" style="margin-bottom: 12px; margin-left: 8px;">
+                05 // Interactive Mapping Viewport
+            </div>
+            <div class="map-wrapper">
+                <div id="map"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Status Diagnostics -->
+    <footer>
+        <div class="mono-diag">
+            Orion // Core Latency <span style="color: #ffffff;">0.1ms</span>
+        </div>
+        <div class="mono-diag" id="utc-clock">
+            UTC // 2026-08-21 12:00:00
+        </div>
+    </footer>
+
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Custom Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Orion GPX Generator" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>New Delhi Kartavya Path Demo Route</name>
+    <desc>A straight demo driving route from India Gate to Rashtrapati Bhavan, New Delhi</desc>
+    <time>2026-08-21T12:00:00Z</time>
+  </metadata>
+  <trk>
+    <name>Delhi Demo Run</name>
+    <trkseg>
+      <!-- Point 1: Near India Gate -->
+      <trkpt lat="28.612912" lon="77.229510">
+        <time>2026-08-21T12:00:00Z</time>
+      </trkpt>
+      <trkpt lat="28.612920" lon="77.229000">
+        <time>2026-08-21T12:00:02Z</time>
+      </trkpt>
+      <trkpt lat="28.612950" lon="77.228000">
+        <time>2026-08-21T12:00:05Z</time>
+      </trkpt>
+      <trkpt lat="28.613000" lon="77.226000">
+        <time>2026-08-21T12:00:10Z</time>
+      </trkpt>
+      <trkpt lat="28.613100" lon="77.224000">
+        <time>2026-08-21T12:00:15Z</time>
+      </trkpt>
+      <trkpt lat="28.613200" lon="77.222000">
+        <time>2026-08-21T12:00:20Z</time>
+      </trkpt>
+      <trkpt lat="28.613300" lon="77.220000">
+        <time>2026-08-21T12:00:25Z</time>
+      </trkpt>
+      <trkpt lat="28.613400" lon="77.218000">
+        <time>2026-08-21T12:00:30Z</time>
+      </trkpt>
+      <trkpt lat="28.613500" lon="77.216000">
+        <time>2026-08-21T12:00:35Z</time>
+      </trkpt>
+      <trkpt lat="28.613600" lon="77.214000">
+        <time>2026-08-21T12:00:40Z</time>
+      </trkpt>
+      <trkpt lat="28.613700" lon="77.212000">
+        <time>2026-08-21T12:00:45Z</time>
+      </trkpt>
+      <trkpt lat="28.613800" lon="77.210000">
+        <time>2026-08-21T12:00:50Z</time>
+      </trkpt>
+      <trkpt lat="28.613900" lon="77.208000">
+        <time>2026-08-21T12:00:55Z</time>
+      </trkpt>
+      <trkpt lat="28.614000" lon="77.206000">
+        <time>2026-08-21T12:01:00Z</time>
+      </trkpt>
+      <trkpt lat="28.614100" lon="77.204000">
+        <time>2026-08-21T12:01:05Z</time>
+      </trkpt>
+      <trkpt lat="28.614200" lon="77.202000">
+        <time>2026-08-21T12:01:10Z</time>
+      </trkpt>
+      <!-- Point 17: Near Rashtrapati Bhavan -->
+      <trkpt lat="28.614310" lon="77.200508">
+        <time>2026-08-21T12:01:15Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
